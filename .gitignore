@@ -1,0 +1,19 @@
+# Binaries
+bin/
+*.exe
+
+# Config overrides (keep config.yaml but ignore local overrides)
+config/config.local.yaml
+
+# Test cache
+/tmp/
+
+# Go build cache
+*.test
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.log

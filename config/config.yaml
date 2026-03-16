@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+cluster:
+  node_count: 10
+  cpu_per_node_millicores: 8000   # 8 vCPUs per node
+  mem_per_node_mib: 16384         # 16 GiB per node
+
+generator:
+  enabled: true
+  burst_size: 3          # workloads submitted per interval
+  interval: 2s
+  seed: 42               # deterministic traffic for reproducibility
+
+simulation:
+  tick_interval: 500ms
+  ewma_alpha: 0.2         # smoothing factor; lower = smoother predictions
+  scheduler_strategy: score-based   # first-fit | best-fit | score-based
+  use_predicted_resources: true     # enable over-provisioning via EWMA
+  over_provision_guard_fraction: 0.10  # keep 10% headroom after placement
+  seed: 42
